@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Rudreswara Reddy Mallidi | Frontend Architect & Enterprise UI Leader</title>
+    <meta name="description" content="Rudreswara Reddy Mallidi - Frontend Architect specializing in enterprise-scale React 18, Angular 18+, and micro-frontend systems. 13+ years building scalable UI platforms for Fortune 500 companies including Freddie Mac, Deutsche Bank, and British Telecom.">
+    <meta name="keywords" content="Frontend Architect, Enterprise UI Systems, Micro-frontend Architecture, React 18, Angular 18+, TypeScript, AWS, Azure AKS, GraphQL, Performance Optimization">
+    <meta name="author" content="Rudreswara Reddy Mallidi">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Rudreswara Reddy Mallidi | Frontend Architect & Enterprise UI Leader">
+    <meta property="og:description" content="13+ years designing scalable UI systems for Fortune 500 companies. Expert in React 18, Angular 18+, micro-frontend architecture, and cloud deployments.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://rudreswar.dev">
+    <meta property="og:image" content="https://rudreswar.dev/og-image.jpg">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rudreswara Reddy Mallidi | Frontend Architect">
+    <meta name="twitter:description" content="Enterprise UI Leader | React 18 • Angular 18+ • Micro-frontends • AWS • 13+ Years">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' style='stop-color:%230ea5e9;stop-opacity:1'/><stop offset='100%25' style='stop-color:%2306b6d4;stop-opacity:1'/></linearGradient></defs><rect width='100' height='100' rx='20' fill='%230a0e1a'/><text x='50' y='50' font-family='Inter, sans-serif' font-size='36' font-weight='800' text-anchor='middle' dominant-baseline='central' fill='url(%23grad)'>RRM</text></svg>">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --bg-dark: #0a0e1a;
+            --bg-card: #111827;
+            --bg-elevated: #1a1f35;
+            --primary-blue: #0ea5e9;
+            --secondary-cyan: #06b6d4;
+            --highlight: #3b82f6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-light: rgba(148, 163, 184, 0.1);
+            --border-medium: rgba(148, 163, 184, 0.2);
+            --glow: rgba(14, 165, 233, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        /* Grid background effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(14, 165, 233, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(14, 165, 233, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(10, 14, 26, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-blue);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 1000px;
+            height: 1000px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.15; }
+            50% { transform: scale(1.1); opacity: 0.25; }
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+        }
+        
+        .hero-label {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            border-radius: 50px;
+            color: var(--primary-blue);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.6s ease-out 0.1s both;
+        }
+        
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.6s ease-out 0.2s both;
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.6s ease-out 0.3s both;
+        }
+        
+        .stat {
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .stat:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(14, 165, 233, 0.1);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.6s ease-out 0.4s both;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 2px solid;
+        }
+        
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+            border-color: var(--primary-blue);
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary-cyan);
+            border-color: var(--secondary-cyan);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px var(--glow);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border-color: var(--border-medium);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--text-primary);
+            transform: translateY(-2px);
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 8rem 2rem;
+        }
+        
+        .section-header {
+            max-width: 800px;
+            margin: 0 auto 5rem;
+            text-align: center;
+        }
+        
+        .section-label {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            border-radius: 50px;
+            color: var(--primary-blue);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+        
+        /* About Section */
+        .about {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .about-text {
+            font-size: 1.125rem;
+            line-height: 1.9;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        .about-text strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        
+        .highlight-box {
+            padding: 2rem;
+            background: rgba(14, 165, 233, 0.05);
+            border-left: 4px solid var(--primary-blue);
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        
+        .highlight-box p {
+            font-size: 1.125rem;
+            color: var(--text-primary);
+            font-style: italic;
+        }
+        
+        /* Expertise Section */
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .expertise-card {
+            padding: 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .expertise-card:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(14, 165, 233, 0.1);
+        }
+        
+        .expertise-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(14, 165, 233, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .expertise-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .tech-tag {
+            padding: 0.4rem 0.8rem;
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            transition: all 0.3s ease;
+        }
+        
+        .tech-tag:hover {
+            background: rgba(14, 165, 233, 0.2);
+            color: var(--primary-blue);
+            transform: scale(1.05);
+        }
+        
+        /* Architecture Section */
+        .architecture {
+            background: var(--bg-card);
+        }
+        
+        .architecture-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .architecture-visual {
+            position: relative;
+            padding: 3rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+        }
+        
+        .architecture-diagram {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 2;
+            color: var(--text-secondary);
+        }
+        
+        .architecture-diagram .layer {
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: rgba(14, 165, 233, 0.05);
+            border-left: 3px solid var(--primary-blue);
+            border-radius: 4px;
+        }
+        
+        .principles-list {
+            list-style: none;
+        }
+        
+        .principles-list li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .principles-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .principle-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-blue);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: 700;
+        }
+        
+        .principle-content h4 {
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .principle-content p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            gap: 4rem;
+        }
+        
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            border-color: var(--primary-blue);
+            box-shadow: 0 20px 60px rgba(14, 165, 233, 0.15);
+        }
+        
+        .project-header {
+            padding: 3rem;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.05), rgba(6, 182, 212, 0.05));
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .project-company {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            background: var(--primary-blue);
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+        
+        .project-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .project-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+        }
+        
+        .project-content {
+            padding: 3rem;
+        }
+        
+        .project-section {
+            margin-bottom: 2.5rem;
+        }
+        
+        .project-section:last-child {
+            margin-bottom: 0;
+        }
+        
+        .project-section h4 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+        }
+        
+        .project-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        
+        .project-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .project-section ul li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+        
+        .project-section ul li::before {
+            content: '▹';
+            color: var(--primary-blue);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        .project-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+            padding: 2rem;
+            background: rgba(14, 165, 233, 0.05);
+            border-radius: 12px;
+        }
+        
+        .metric {
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-blue);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Leadership Section */
+        .leadership {
+            background: var(--bg-card);
+        }
+        
+        .leadership-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .leadership-card {
+            padding: 2.5rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .leadership-card:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-5px);
+        }
+        
+        .leadership-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .leadership-card h3::before {
+            content: '';
+            width: 4px;
+            height: 1.5rem;
+            background: var(--primary-blue);
+            border-radius: 2px;
+        }
+        
+        .leadership-card ul {
+            list-style: none;
+        }
+        
+        .leadership-card ul li {
+            padding: 0.75rem 0;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+        }
+        
+        .leadership-card ul li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.05), rgba(6, 182, 212, 0.05));
+            text-align: center;
+        }
+        
+        .contact-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .contact-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+        }
+        
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+        
+        .contact-link {
+            padding: 1rem 2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-link:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(14, 165, 233, 0.2);
+        }
+        
+        .contact-link-icon {
+            font-size: 1.5rem;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-light);
+            text-align: center;
+        }
+        
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        footer p strong {
+            color: var(--text-primary);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .architecture-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav .container {
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 6rem 1rem 3rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            section {
+                padding: 4rem 1rem;
+            }
+            
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .expertise-grid,
+            .leadership-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-header,
+            .project-content {
+                padding: 2rem;
+            }
+        }
+        
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* Focus styles */
+        *:focus-visible {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">RRM</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#expertise">Expertise</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#leadership">Leadership</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-label">Frontend Architect • Enterprise UI Leader</div>
+                <h1>
+                    Building <span class="gradient-text">Scalable</span><br>
+                    Systems That Power<br>
+                    Enterprise Innovation
+                </h1>
+                <p class="hero-subtitle">
+                    Frontend Architect with 13+ years designing enterprise UI systems for Fortune 500 companies. 
+                    Specializing in micro-frontend architectures, React 18, Angular 18+, and cloud-native deployments.
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-value">13+</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">25M+</div>
+                        <div class="stat-label">Users Served</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">$4.5B+</div>
+                        <div class="stat-label">Transactions</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">99.99%</div>
+                        <div class="stat-label">Uptime</div>
+                    </div>
+                </div>
+                
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">Let's Build Together →</a>
+                    <a href="#projects" class="btn btn-secondary">View Projects</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">About</div>
+                <h2 class="section-title">Architecting the Future of Enterprise UI</h2>
+            </div>
+            
+            <div class="about-content">
+                <p class="about-text">
+                    I'm <strong>Rudreswara Reddy Mallidi</strong>, a Frontend Architect based in the USA with 13+ years of experience 
+                    transforming how Fortune 500 companies build and scale their user interfaces. My expertise lies in designing 
+                    <strong>micro-frontend architectures</strong> that enable teams to move faster while maintaining enterprise-grade 
+                    quality, security, and performance.
+                </p>
+                
+                <p class="about-text">
+                    Throughout my career, I've led the modernization of critical systems at <strong>Freddie Mac</strong>, built secure 
+                    financial platforms processing <strong>$4.5B+ in transactions</strong> at <strong>Deutsche Bank</strong>, and created 
+                    unified customer experiences serving <strong>25M+ users</strong> at <strong>British Telecom</strong>.
+                </p>
+                
+                <div class="highlight-box">
+                    <p>
+                        "My approach combines deep technical expertise in React 18, Angular 18+, TypeScript, and cloud-native 
+                        deployments with strategic thinking about scalability, team enablement, and business impact. I believe 
+                        great architecture is invisible to users but transforms how engineering teams ship products."
+                    </p>
+                </div>
+                
+                <p class="about-text">
+                    I'm passionate about <strong>elevating engineering standards</strong> through comprehensive testing (90%+ coverage), 
+                    WCAG accessibility compliance, performance optimization, and data-driven decision-making. I've mentored 15+ developers, 
+                    reduced deployment times by 60%, and consistently delivered systems that achieve 99.99% uptime SLAs.
+                </p>
+                
+                <p class="about-text">
+                    Currently, I'm focused on pushing the boundaries of <strong>micro-frontend architecture</strong>, exploring 
+                    <strong>AI-assisted development workflows</strong>, and helping organizations build resilient, scalable systems 
+                    that can adapt to the rapidly evolving technology landscape.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expertise Section -->
+    <section class="expertise" id="expertise">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Technical Expertise</div>
+                <h2 class="section-title">Full-Stack Frontend Mastery</h2>
+                <p class="section-subtitle">
+                    Comprehensive expertise across the modern frontend ecosystem—from architecture and frameworks 
+                    to cloud deployments and DevOps automation.
+                </p>
+            </div>
+            
+            <div class="expertise-grid">
+                <div class="expertise-card">
+                    <div class="expertise-icon">⚛️</div>
+                    <h3>Frontend Frameworks</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">React 18</span>
+                        <span class="tech-tag">Angular 18+</span>
+                        <span class="tech-tag">Next.js 14</span>
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">JavaScript ES2024</span>
+                    </div>
+                </div>
+                
+                <div class="expertise-card">
+                    <div class="expertise-icon">🏗️</div>
+                    <h3>Architecture & Design</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Micro-frontends</span>
+                        <span class="tech-tag">Design Systems</span>
+                        <span class="tech-tag">Module Federation</span>
+                        <span class="tech-tag">NX Monorepo</span>
+                        <span class="tech-tag">Code Splitting</span>
+                    </div>
+                </div>
+                
+                <div class="expertise-card">
+                    <div class="expertise-icon">🔄</div>
+                    <h3>State Management</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Redux Toolkit</span>
+                        <span class="tech-tag">NgRx</span>
+                        <span class="tech-tag">Zustand</span>
+                        <span class="tech-tag">React Query</span>
+                        <span class="tech-tag">Context API</span>
+                    </div>
+                </div>
+                
+                <div class="expertise-card">
+                    <div class="expertise-icon">🔌</div>
+                    <h3>Backend & APIs</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">NestJS</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">GraphQL</span>
+                        <span class="tech-tag">REST APIs</span>
+                        <span class="tech-tag">WebSocket</span>
+                    </div>
+                </div>
+                
+                <div class="expertise-card">
+                    <div class="expertise-icon">☁️</div>
+                    <h3>Cloud & DevOps</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">AWS</span>
+                        <span class="tech-tag">Azure AKS</span>
+                        <span class="tech-tag">Docker</span>
+                        <span class="tech-tag">Kubernetes</span>
+                        <span class="tech-tag">CI/CD</span>
+                    </div>
+                </div>
+                
+                <div class="expertise-card">
+                    <div class="expertise-icon">🧪</div>
+                    <h3>Testing & Quality</h3>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Jest</span>
+                        <span class="tech-tag">Cypress</span>
+                        <span class="tech-tag">Playwright</span>
+                        <span class="tech-tag">90%+ Coverage</span>
+                        <span class="tech-tag">WCAG AA/AAA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section class="architecture">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Architecture Philosophy</div>
+                <h2 class="section-title">Systems Thinking at Scale</h2>
+            </div>
+            
+            <div class="architecture-content">
+                <div>
+                    <ul class="principles-list">
+                        <li>
+                            <div class="principle-icon">1</div>
+                            <div class="principle-content">
+                                <h4>Scalability by Design</h4>
+                                <p>Build systems that grow with your business. Micro-frontend architectures enable 
+                                independent team velocity while maintaining consistency.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="principle-icon">2</div>
+                            <div class="principle-content">
+                                <h4>Performance as a Feature</h4>
+                                <p>Sub-second load times aren't optional. Code splitting, lazy loading, and CDN 
+                                strategies ensure blazing-fast user experiences.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="principle-icon">3</div>
+                            <div class="principle-content">
+                                <h4>Security First</h4>
+                                <p>OWASP Top 10 compliance, OAuth 2.0, CSP headers, and regular security audits 
+                                protect enterprise data and user trust.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="principle-icon">4</div>
+                            <div class="principle-content">
+                                <h4>Accessibility is Essential</h4>
+                                <p>WCAG 2.1 AA/AAA compliance ensures inclusive experiences. Accessible design 
+                                is better design for everyone.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="principle-icon">5</div>
+                            <div class="principle-content">
+                                <h4>Data-Driven Decisions</h4>
+                                <p>A/B testing, performance monitoring, and analytics inform every architectural 
+                                choice. Measure everything, optimize relentlessly.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="architecture-visual">
+                    <div class="architecture-diagram">
+                        <div class="layer">
+                            <strong style="color: var(--primary-blue);">Presentation Layer</strong><br>
+                            React 18 • Angular 18+ • Next.js<br>
+                            Tailwind • Design System
+                        </div>
+                        <div class="layer">
+                            <strong style="color: var(--secondary-cyan);">State Management</strong><br>
+                            Redux Toolkit • NgRx • React Query<br>
+                            GraphQL Cache • Optimistic Updates
+                        </div>
+                        <div class="layer">
+                            <strong style="color: var(--highlight);">API Layer</strong><br>
+                            GraphQL • REST • WebSocket<br>
+                            BFF Pattern • Apollo Federation
+                        </div>
+                        <div class="layer">
+                            <strong style="color: var(--success);">Infrastructure</strong><br>
+                            AWS • Azure AKS • Docker<br>
+                            Kubernetes • CI/CD Pipelines
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Featured Projects</div>
+                <h2 class="section-title">Enterprise Impact at Scale</h2>
+                <p class="section-subtitle">
+                    Case studies showcasing how architectural decisions drive measurable business outcomes 
+                    for Fortune 500 companies.
+                </p>
+            </div>
+            
+            <div class="projects-grid">
+                <!-- Freddie Mac Project -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-company">Freddie Mac</div>
+                        <h3 class="project-title">PDM Portal Modernization</h3>
+                        <p class="project-subtitle">
+                            Enterprise CI/CD platform modernization enabling 5 independent teams to deploy 
+                            micro-frontend modules with 60% faster delivery times.
+                        </p>
+                    </div>
+                    
+                    <div class="project-content">
+                        <div class="project-section">
+                            <h4>Business Context</h4>
+                            <p>
+                                Freddie Mac's Portfolio Development & Management system required modernization to 
+                                support real-time risk analytics for $2T+ in mortgage-backed securities. Legacy 
+                                monolithic Angular.js application with 5+ minute build times hindered team velocity.
+                            </p>
+                        </div>
+                        
+                        <div class="project-section">
+                            <h4>Technical Challenges</h4>
+                            <ul>
+                                <li>Monolithic codebase preventing independent team deployments</li>
+                                <li>Build times exceeding 5 minutes impacting development velocity</li>
+                                <li>Inconsistent UI patterns across 40+ modules</li>
+                                <li>Test coverage below 30% creating production risks</li>
+                                <li>No automated deployment pipeline</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="project-section">
+                            <h4>Architecture Solution</h4>
+                            <p>
+                                Designed and implemented micro-frontend architecture using Module Federation (Webpack 5), 
+                                NX Monorepo for shared libraries, centralized design system with 50+ reusable React 
+                                components, and event-driven communication between micro-frontends.
+                            </p>
+                        </div>
+                        
+                        <div class="project-section">
+                            <h4>Technologies</h4>
+                            <div class="tech-tags">
+                                <span class="tech-tag">React 18</span>
+                                <span class="tech-tag">TypeScript</span>
+                                <span class="tech-tag">Redux Toolkit</span>
+                                <span class="tech-tag">NX Monorepo</span>
+                                <span class="tech-tag">Module Federation</span>
+                                <span class="tech-tag">GraphQL</span>
+                                <span class="tech-tag">Azure AKS</span>
+                                <span class="tech-tag">Azure DevOps</span>
+                                <span class="tech-tag">Jest 92% Coverage</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <div class="metric-value">60%</div>
+                                <div class="metric-label">Faster Deployments</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">89%</div>
+                                <div class="metric-label">Build Time Reduction</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">92%</div>
+                                <div class="metric-label">Test Coverage</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">5</div>
+                                <div class="metric-label">Independent Teams</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Deutsche Bank Project -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-company">Deutsche Bank Wealth Management</div>
+                        <h3 class="project-title">Secure Banking Platform</h3>
+                        <p class="project-subtitle">
+                            Next-generation wealth management platform serving 15,000+ high-net-worth clients 
+                            with real-time portfolio management and $4.5B+ transaction processing.
+                        </p>
+                    </div>
+                    
+                    <div class="project-content">
+                        <div class="project-section">
+                            <h4>Business Context</h4>
+                            <p>
+                                Deutsche Bank required a secure, real-time wealth management platform for high-net-worth 
+                                clients managing multi-million dollar portfolios with microsecond-precision across 12 
+                                international markets.
+                            </p>
+                        </div>
+                        
+                        <div class="project-section">
+                            <h4>Technical Challenges</h4>
+                            <ul>
+                                <li>Stringent security requirements (PCI DSS, SOC 2 compliance)</li>
+                                <li>Real-time data synchronization across 12 markets</li>
+                                <li>Multi-currency support with microsecond precision</li>
+                                <li>Complex regulatory compliance (MiFID II, KYC/AML)</li>
+                                <li>Mobile-first design for C-suite executives</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="project-section">
+                            <h4>Architecture Solution</h4>
+                            <p>
+                                Built with Angular 18+ and reactive programming (RxJS), implemented event-sourcing 
+                                pattern for complete audit trails, real-time WebSocket connections for market data, 
+                                offline-first architecture with IndexedDB, and end-to-end encryption.
+                            </p>
+                        </div>
+                        
+                        <div class="project-section">
+                            <h4>Technologies</h4>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Angular 18+</span>
+                                <span class="tech-tag">TypeScript</span>
+                                <span class="tech-tag">RxJS</span>
+                                <span class="tech-tag">NgRx</span>
+                                <span class="tech-tag">WebSocket</span>
+                                <span class="tech-tag">GraphQL</span>
+                                <span class="tech-tag">NestJS</span>
+                                <span class="tech-tag">Azure AKS</span>
+                                <span class="tech-tag">PWA</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <div class="metric-value">$4.5B+</div>
+                                <div class="metric-label">Transactions</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">15K+</div>
+                                <div class="metric-label">Clients Served</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">&lt;100ms</div>
+                                <div class="metric-label">Response Time</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">99.99%</div>
+                                <div class="metric-label">Uptime SLA</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- British Telecom Project -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="project-company">British Telecom</div>
+                        <h3 class="project-title">Unified Customer Portal</h3>
+                        <p class="project-subtitle">
+                            Enterprise telecom platform serving 25M+ subscribers with mobile plans, broadband, 
+                            billing, and support across UK and international markets.
+                        </p>
+                    </div>
+                    
+                    <div class="project-content">
+                        <div class="project-section">
+                            <h4>Business Context</h4>
+                            <p>
+                                BT needed a unified customer portal for 25M+ subscribers to manage services across 
+                                mobile, broadband, and billing with internationalization for 8 languages and 
+                                performance optimization for low-bandwidth networks.
+                            </p>
+                        </div>
+                        
+                        <div class="project-section">
+                            <h4>Technical Challenges</h4>
+                            <ul>
+                                <li>Integration with 15+ legacy APIs</li>
+                                <li>Internationalization for 8 languages and locales</li>
+                                <li>Performance optimization for 2G/3G networks</li>
+                                <li>A/B testing infrastructure for 100+ experiments</li>
+                                <li>Complex billing logic and usage calculations</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="project-section">
+                            <h4>Architecture Solution</h4>
+                            <p>
+                                Micro-frontend shell with domain-specific applications, Backend-for-Frontend (BFF) 
+                                pattern with GraphQL, feature flag system for gradual rollouts, Server-Side Rendering 
+                                for SEO, and CDN-first architecture with edge computing.
+                            </p>
+                        </div>
+                        
+                        <div class="project-section">
+                            <h4>Technologies</h4>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Next.js 14</span>
+                                <span class="tech-tag">React 18</span>
+                                <span class="tech-tag">TypeScript</span>
+                                <span class="tech-tag">GraphQL</span>
+                                <span class="tech-tag">Tailwind CSS</span>
+                                <span class="tech-tag">AWS CloudFront</span>
+                                <span class="tech-tag">Lambda@Edge</span>
+                                <span class="tech-tag">LaunchDarkly</span>
+                                <span class="tech-tag">Optimizely</span>
+                            </div>
+                        </div>
+                        
+                        <div class="project-metrics">
+                            <div class="metric">
+                                <div class="metric-value">25M+</div>
+                                <div class="metric-label">Users Migrated</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">98/100</div>
+                                <div class="metric-label">Lighthouse Score</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">40%</div>
+                                <div class="metric-label">Support Reduction</div>
+                            </div>
+                            <div class="metric">
+                                <div class="metric-value">£12M</div>
+                                <div class="metric-label">Annual Savings</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section class="leadership" id="leadership">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Leadership & Impact</div>
+                <h2 class="section-title">Driving Excellence Through People</h2>
+                <p class="section-subtitle">
+                    Technical leadership extends beyond code. It's about elevating teams, establishing 
+                    standards, and creating cultures of excellence.
+                </p>
+            </div>
+            
+            <div class="leadership-grid">
+                <div class="leadership-card">
+                    <h3>Technical Leadership</h3>
+                    <ul>
+                        <li>Led frontend modernization for Fortune 500 companies</li>
+                        <li>Mentored 15+ developers across multiple teams</li>
+                        <li>Established coding standards and best practices</li>
+                        <li>Conducted architecture reviews and design critiques</li>
+                        <li>Championed micro-frontend adoption at scale</li>
+                    </ul>
+                </div>
+                
+                <div class="leadership-card">
+                    <h3>Process Innovation</h3>
+                    <ul>
+                        <li>60% deployment time reduction through automation</li>
+                        <li>Implemented CI/CD pipelines saving 100+ hours/month</li>
+                        <li>Established 90%+ test coverage standards</li>
+                        <li>Created reusable component libraries</li>
+                        <li>Introduced A/B testing culture</li>
+                    </ul>
+                </div>
+                
+                <div class="leadership-card">
+                    <h3>Business Impact</h3>
+                    <ul>
+                        <li>Systems serving 25M+ users</li>
+                        <li>$4.5B+ in transaction processing</li>
+                        <li>99.99% uptime SLAs achieved</li>
+                        <li>£12M annual cost savings</li>
+                        <li>45% improvement in customer satisfaction</li>
+                    </ul>
+                </div>
+                
+                <div class="leadership-card">
+                    <h3>Innovation & Growth</h3>
+                    <ul>
+                        <li>Pioneered micro-frontend architecture</li>
+                        <li>Implemented GraphQL at enterprise scale</li>
+                        <li>Built performance optimization frameworks</li>
+                        <li>Created accessibility-first design systems</li>
+                        <li>Led TypeScript migration strategies</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="contact-title">Let's Build Something Exceptional</h2>
+                <p class="contact-subtitle">
+                    I'm always interested in discussing challenging frontend architecture problems, 
+                    technical leadership opportunities, and ways to push the boundaries of what's possible 
+                    with modern web technologies.
+                </p>
+                
+                <div class="cta-buttons">
+                    <a href="mailto:mallidi.reddy7@gmail.com" class="btn btn-primary">
+                        Schedule a Discussion →
+                    </a>
+                    <a href="https://docs.google.com/document/d/1RTwWSvF9xTaHxtqu9XyuMewtYHkJt7nBB5rvvV3FbFQ/edit?tab=t.0" class="btn btn-secondary">Download Resume</a>
+                </div>
+                
+                <div class="contact-methods">
+                    <a href="mailto:mallidi.reddy7@gmail.com" class="contact-link">
+                        <span class="contact-link-icon">✉️</span>
+                        <span>mallidi.reddy7@gmail.com</span>
+                    </a>
+                    <a href="https://www.linkedin.com/in/rudreswarareddym" target="_blank" class="contact-link">
+                        <span class="contact-link-icon">💼</span>
+                        <span>LinkedIn Profile</span>
+                    </a>
+                    <a href="https://github.com/Firstgitacc?tab=repositories" class="contact-link">
+                        <span class="contact-link-icon">💻</span>
+                        <span>GitHub Portfolio</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>
+                © 2026 <strong>Rudreswara Reddy Mallidi</strong>. Frontend Architect • Enterprise UI Leader<br>
+                Building scalable, accessible, and performant systems for the modern web.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
